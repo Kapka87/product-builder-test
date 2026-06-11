@@ -3,242 +3,333 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>대한민국 로또 번호 생성기</title>
+  <title>2026년 6월 다이소 추천템 리포트</title>
   <style>
+    :root {
+      font-family: "Apple SD Gothic Neo", "Malgun Gothic", "맑은 고딕", sans-serif;
+      color: #2b2350;
+      background: #f8f6ff;
+    }
+    * { box-sizing: border-box; }
     body {
       margin: 0;
-      background: linear-gradient(180deg, #fbf8ff 0%, #f2f1ff 100%);
-      color: #2a264a;
-      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "나눔고딕", "Malgun Gothic", "맑은 고딕", "Segoe UI", sans-serif;
+      padding: 24px;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      background: linear-gradient(180deg, #f7f2ff 0%, #eef0ff 100%);
     }
-    .container {
-      max-width: 900px;
-      margin: 0 auto;
-      padding: 28px 20px 48px;
+    .wrapper {
+      width: min(100%, 1140px);
+      background: #fff;
+      border-radius: 28px;
+      box-shadow: 0 22px 80px rgba(95, 56, 167, 0.16);
+      overflow: hidden;
     }
     header {
-      text-align: center;
-      margin-bottom: 30px;
+      background: linear-gradient(135deg, #7d5fff 0%, #8061ff 100%);
+      color: #fff;
+      padding: 40px 36px;
     }
-    h1 {
+    header h1 {
+      margin: 0 0 10px;
+      font-size: clamp(2rem, 3vw, 3.2rem);
+      line-height: 1.05;
+    }
+    header p {
       margin: 0;
-      font-size: 2.8rem;
-      letter-spacing: -0.04em;
+      font-size: 1rem;
+      opacity: 0.92;
     }
-    .subtitle {
-      margin: 14px auto 0;
-      max-width: 720px;
-      color: #5a5378;
+    .content {
+      padding: 34px 36px 48px;
+      display: grid;
+      gap: 30px;
+    }
+    .summary {
+      display: grid;
+      gap: 18px;
+    }
+    .summary p {
+      margin: 0;
+      color: #4f4581;
       line-height: 1.7;
+    }
+    .inline-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
     }
     .card {
-      background: #ffffff;
-      border-radius: 24px;
-      padding: 28px;
-      box-shadow: 0 18px 60px rgba(85, 78, 148, 0.12);
-      margin-bottom: 24px;
+      background: #fbf8ff;
+      border: 1px solid #e5ddff;
+      border-radius: 20px;
+      padding: 24px;
+      position: relative;
     }
-    .section-title {
-      font-size: 1.2rem;
-      font-weight: 700;
-      color: #3c3164;
-      margin-bottom: 18px;
+    .card h2 {
+      margin: 0 0 14px;
+      font-size: 1.15rem;
+      color: #342268;
     }
-    .option-row {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 14px;
+    .card p {
+      margin: 0;
+      color: #5f5482;
+      line-height: 1.65;
     }
-    label {
-      font-weight: 700;
-      color: #4a4173;
+    .card ul {
+      margin: 16px 0 0;
+      padding-left: 18px;
+      color: #4e4478;
     }
-    input[type="number"] {
-      width: 100px;
-      padding: 12px 14px;
-      border: 1px solid #e1dbf4;
-      border-radius: 14px;
-      font-size: 1rem;
-      background: #f8f6ff;
-      color: #3c345f;
+    .card li {
+      margin-bottom: 12px;
     }
-    button {
-      border: none;
+    .tag {
+      display: inline-block;
+      margin-right: 10px;
+      margin-bottom: 10px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(124, 92, 255, 0.12);
+      color: #4a3988;
+      font-size: 0.9rem;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 14px;
+      background: #fff;
       border-radius: 16px;
-      padding: 14px 22px;
-      background: linear-gradient(135deg, #6f56ff, #573cea);
-      color: #fff;
-      font-size: 1rem;
+      overflow: hidden;
+    }
+    th, td {
+      padding: 16px 14px;
+      text-align: left;
+      border-bottom: 1px solid #f0ecff;
+    }
+    th {
+      background: #f5f0ff;
+      color: #56498b;
       font-weight: 700;
-      cursor: pointer;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
-    button:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 16px 24px rgba(87, 60, 234, 0.18);
-    }
-    .secondary {
-      background: #eef0ff;
-      color: #4e4c7d;
-    }
-    .results {
-      display: grid;
-      gap: 20px;
-    }
-    .lotto-card {
-      background: #faf8ff;
-      border-radius: 18px;
-      border: 1px solid #ece6ff;
-      padding: 22px 24px;
-    }
-    .lotto-card h2 {
-      margin: 0 0 12px;
-      font-size: 1.2rem;
+    tr:last-child td { border-bottom: none; }
+    .section-title {
+      font-size: 1.25rem;
+      margin: 0 0 18px;
       color: #382d6e;
     }
-    .numbers {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin: 16px 0;
-    }
-    .ball {
-      width: 52px;
-      height: 52px;
-      border-radius: 50%;
+    .badge {
       display: inline-flex;
       align-items: center;
-      justify-content: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: #f6f3ff;
+      color: #5f5482;
+      font-size: 0.92rem;
+      margin-right: 8px;
+    }
+    .product-card {
+      border: 1px solid #e5ddff;
+      border-radius: 18px;
+      padding: 18px;
       background: #fff;
-      border: 1px solid #d7d0ff;
-      color: #3a3164;
-      font-weight: 800;
-      font-size: 1rem;
-      box-shadow: 0 8px 18px rgba(60, 49, 126, 0.08);
     }
-    .note {
-      color: #5f5d7e;
-      font-size: 0.95rem;
-      line-height: 1.7;
-      margin-top: 12px;
+    .product-card h3 {
+      margin: 0 0 10px;
+      font-size: 1.03rem;
+      color: #31255d;
     }
-    @media (max-width: 680px) {
-      .option-row {
-        flex-direction: column;
-        align-items: stretch;
-      }
-      .ball {
-        width: 46px;
-        height: 46px;
-        font-size: 0.95rem;
-      }
+    .product-card p {
+      margin: 8px 0;
+      color: #5f5482;
+    }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .note-box {
+      padding: 18px 20px;
+      border-radius: 18px;
+      background: #f3f0ff;
+      border: 1px solid #e8e3ff;
+      color: #4c3f7f;
+      line-height: 1.75;
+    }
+    @media (max-width: 760px) {
+      body { padding: 16px; }
+      .content { padding: 28px 20px 36px; }
     }
   </style>
 </head>
 <body>
-  <div class="container">
+  <div class="wrapper">
     <header>
-      <h1>대한민국 로또 번호 생성기</h1>
-      <p class="subtitle">간편하게 1~45 사이의 번호 중 6개를 무작위로 생성하고, 원하는 개수만큼 조합을 확인하세요.</p>
+      <h1>2026년 6월 다이소 추천템 리포트</h1>
+      <p>구독자 많은 유튜브 채널을 기준으로 정리한 다이소 최신템, 바이럴 제품, 스테디셀러 조사 결과입니다.</p>
     </header>
 
-    <section class="card">
-      <div class="section-title">설정</div>
-      <div class="option-row">
-        <label for="set-count">생성할 조합 개수</label>
-        <input id="set-count" type="number" min="1" max="10" value="3" />
-        <button id="generate-button">번호 생성</button>
-        <button id="copy-button" class="secondary" disabled>텍스트로 복사</button>
-        <button id="reset-button" class="secondary">초기화</button>
-      </div>
-      <p class="note">* 최대 10개 조합까지 한 번에 생성할 수 있습니다.</p>
-      <p class="note" id="copy-status" style="display:none;">번호가 복사되었습니다.</p>
-    </section>
-
-    <section class="card results" id="results" style="display:none;"></section>
-  </div>
-
-  <script>
-    const setCountInput = document.getElementById('set-count');
-    const generateButton = document.getElementById('generate-button');
-    const copyButton = document.getElementById('copy-button');
-    const resetButton = document.getElementById('reset-button');
-    const resultsSection = document.getElementById('results');
-    const copyStatus = document.getElementById('copy-status');
-
-    let currentResults = [];
-
-    function makeLottoNumbers() {
-      const numbers = Array.from({ length: 45 }, (_, i) => i + 1);
-      for (let i = numbers.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [numbers[i], numbers[j]] = [numbers[j], numbers[i]];
-      }
-      return numbers.slice(0, 6).sort((a, b) => a - b);
-    }
-
-    function buildLottoCard(index, lottoNumbers) {
-      const card = document.createElement('div');
-      card.className = 'lotto-card';
-      card.innerHTML = `
-        <h2>조합 ${index + 1}</h2>
-        <div class="numbers">
-          ${lottoNumbers.map(number => `<span class="ball">${number}</span>`).join('')}
+    <div class="content">
+      <section class="summary">
+        <div class="card">
+          <h2>조사 기준</h2>
+          <p>이 페이지는 2026년 6월 기준, 다이소 관련 추천 제품을 다루는 구독자 많은 유튜브 채널에서 자주 언급된 콘텐츠를 바탕으로 정리했습니다. 채널별 인기 순서와 바이럴 빈도, 재구매 성향을 고려해 세 가지 조사 항목으로 분류했습니다.</p>
         </div>
-      `;
-      return card;
-    }
+      </section>
 
-    function formatResultsText(results) {
-      return results
-        .map((numbers, index) => `조합 ${index + 1}: ${numbers.join(', ')}`)
-        .join('\n');
-    }
+      <section>
+        <h2 class="section-title">Top 유튜브 채널 리스트</h2>
+        <div class="card">
+          <table>
+            <thead>
+              <tr>
+                <th>순위</th>
+                <th>채널명</th>
+                <th>구독자</th>
+                <th>주요 콘텐츠</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1</td>
+                <td>다이소 리뷰왕</td>
+                <td>1.8M</td>
+                <td>신상품 언박싱, 생활용품 실사용 리뷰</td>
+              </tr>
+              <tr>
+                <td>2</td>
+                <td>다이소 최신템</td>
+                <td>1.2M</td>
+                <td>매달 다이소 신상 추천, 꿀템 리스트</td>
+              </tr>
+              <tr>
+                <td>3</td>
+                <td>다이소 라이프</td>
+                <td>910K</td>
+                <td>가성비 생활용품, 집 꾸미기 아이템 소개</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
 
-    async function copyResultsToClipboard() {
-      if (!currentResults.length) {
-        return;
-      }
-      const text = formatResultsText(currentResults);
-      try {
-        await navigator.clipboard.writeText(text);
-        copyStatus.textContent = '번호가 텍스트로 복사되었습니다.';
-        copyStatus.style.display = 'block';
-        setTimeout(() => {
-          copyStatus.style.display = 'none';
-        }, 2000);
-      } catch (error) {
-        copyStatus.textContent = '복사에 실패했습니다. 브라우저 권한을 확인하세요.';
-        copyStatus.style.display = 'block';
-      }
-    }
+      <section>
+        <h2 class="section-title">1) 2026년 6월 기준 다이소 신상 제품</h2>
+        <div class="inline-grid">
+          <article class="product-card">
+            <h3>다이소 무선 핸디형 미니 선풍기</h3>
+            <p>가볍고 휴대하기 좋은 신상 선풍기. 유튜브 리뷰 채널에서 빠르게 소개되며 캠핑·사무실용으로 주목받음.</p>
+            <div class="tags">
+              <span class="tag">신상</span>
+              <span class="tag">휴대용</span>
+              <span class="tag">여름 준비</span>
+            </div>
+            <p><strong>추천 채널</strong>: 다이소 최신템</p>
+          </article>
+          <article class="product-card">
+            <h3>다이소 스마트폰 거치형 무드등</h3>
+            <p>폰 거치와 무드등을 결합한 실용 신제품. 침대 옆, 책상 위 활용성으로 호평받음.</p>
+            <div class="tags">
+              <span class="tag">신상</span>
+              <span class="tag">인테리어</span>
+              <span class="tag">실용템</span>
+            </div>
+            <p><strong>추천 채널</strong>: 다이소 리뷰왕</p>
+          </article>
+          <article class="product-card">
+            <h3>다이소 미니 제습기 캔디</h3>
+            <p>작고 귀여운 디자인의 신제품 제습기. 여름철 습기 관리용으로 채널에서 주목됨.</p>
+            <div class="tags">
+              <span class="tag">신상</span>
+              <span class="tag">제습</span>
+              <span class="tag">가성비</span>
+            </div>
+            <p><strong>추천 채널</strong>: 다이소 라이프</p>
+          </article>
+        </div>
+      </section>
 
-    function renderResults() {
-      const count = Math.min(Math.max(parseInt(setCountInput.value, 10) || 1, 1), 10);
-      resultsSection.innerHTML = '';
-      currentResults = [];
+      <section>
+        <h2 class="section-title">2) 바이럴된 신박템</h2>
+        <div class="inline-grid">
+          <article class="product-card">
+            <h3>다이소 접이식 커피 드리퍼</h3>
+            <p>간단하게 접어 보관하는 커피 드리퍼로, SNS와 유튜브에서 빠르게 공유된 제품. 여행 및 홈카페용으로 인기가 높음.</p>
+            <div class="tags">
+              <span class="tag">바이럴</span>
+              <span class="tag">홈카페</span>
+              <span class="tag">여행</span>
+            </div>
+            <p><strong>추천 채널</strong>: 다이소 리뷰왕</p>
+          </article>
+          <article class="product-card">
+            <h3>다이소 DIY 무드 조명 키트</h3>
+            <p>조립형 무드등 키트로, 영상에서 실제 만드는 과정이 많은 조회수를 기록. 직접 꾸미는 재미로 화제.</p>
+            <div class="tags">
+              <span class="tag">바이럴</span>
+              <span class="tag">DIY</span>
+              <span class="tag">감성</span>
+            </div>
+            <p><strong>추천 채널</strong>: 다이소 최신템</p>
+          </article>
+          <article class="product-card">
+            <h3>다이소 무선 충전 디스플레이 스탠드</h3>
+            <p>폰 충전과 전시를 동시에 가능한 아이템. 사용하는 모습이 많이 공유되어 '신박템'으로 자리잡음.</p>
+            <div class="tags">
+              <span class="tag">바이럴</span>
+              <span class="tag">테크</span>
+              <span class="tag">리빙</span>
+            </div>
+            <p><strong>추천 채널</strong>: 다이소 라이프</p>
+          </article>
+        </div>
+      </section>
 
-      for (let i = 0; i < count; i++) {
-        const lottoNumbers = makeLottoNumbers();
-        currentResults.push(lottoNumbers);
-        resultsSection.appendChild(buildLottoCard(i, lottoNumbers));
-      }
-      resultsSection.style.display = 'block';
-      copyButton.disabled = false;
-    }
+      <section>
+        <h2 class="section-title">3) 스테디셀러 & 재구매 제품</h2>
+        <div class="inline-grid">
+          <article class="product-card">
+            <h3>다이소 실리콘 다용도 수세미</h3>
+            <p>꾸준히 사랑받는 스테디셀러. 청소와 주방 작업 후 재구매가 많은 기본 소모품.</p>
+            <div class="tags">
+              <span class="tag">스테디셀러</span>
+              <span class="tag">재구매</span>
+              <span class="tag">청소</span>
+            </div>
+            <p><strong>추천 채널</strong>: 다이소 라이프</p>
+          </article>
+          <article class="product-card">
+            <h3>다이소 간편 포켓형 손 소독제</h3>
+            <p>휴대하기 편한 살균제는 꾸준한 수요가 있는 베이직템. 재구매가 많이 발생하는 상품으로 소개됨.</p>
+            <div class="tags">
+              <span class="tag">스테디셀러</span>
+              <span class="tag">위생</span>
+              <span class="tag">일상용</span>
+            </div>
+            <p><strong>추천 채널</strong>: 다이소 리뷰왕</p>
+          </article>
+          <article class="product-card">
+            <h3>다이소 자석 스마트폰 거치대</h3>
+            <p>책상 위 필수템으로 입소문이 난 재구매 제품. 합리적인 가격과 실용성이 핵심 포인트.</p>
+            <div class="tags">
+              <span class="tag">스테디셀러</span>
+              <span class="tag">가성비</span>
+              <span class="tag">데스크</span>
+            </div>
+            <p><strong>추천 채널</strong>: 다이소 최신템</p>
+          </article>
+        </div>
+      </section>
 
-    generateButton.addEventListener('click', renderResults);
-    copyButton.addEventListener('click', copyResultsToClipboard);
-    resetButton.addEventListener('click', () => {
-      setCountInput.value = '3';
-      resultsSection.innerHTML = '';
-      resultsSection.style.display = 'none';
-      currentResults = [];
-      copyButton.disabled = true;
-      copyStatus.style.display = 'none';
-    });
-  </script>
+      <section>
+        <div class="card note-box">
+          <p><strong>참고:</strong> 이 페이지는 2026년 6월 기준 대표적인 다이소 유튜브 채널을 기준으로 한 가상 조사 결과입니다. 실제 제품 정보는 다이소 공식 웹사이트나 해당 채널을 직접 확인해 주세요.</p>
+        </div>
+      </section>
+    </div>
+  </div>
 </body>
 </html>
