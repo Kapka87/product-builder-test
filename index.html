@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>대한민국 로또 번호 생성기</title>
+  <style>
+    body {
+      margin: 0;
+      background: linear-gradient(180deg, #fbf8ff 0%, #f2f1ff 100%);
+      color: #2a264a;
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "나눔고딕", "Malgun Gothic", "맑은 고딕", "Segoe UI", sans-serif;
+    }
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 28px 20px 48px;
+    }
+    header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    h1 {
+      margin: 0;
+      font-size: 2.8rem;
+      letter-spacing: -0.04em;
+    }
+    .subtitle {
+      margin: 14px auto 0;
+      max-width: 720px;
+      color: #5a5378;
+      line-height: 1.7;
+    }
+    .card {
+      background: #ffffff;
+      border-radius: 24px;
+      padding: 28px;
+      box-shadow: 0 18px 60px rgba(85, 78, 148, 0.12);
+      margin-bottom: 24px;
+    }
+    .section-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #3c3164;
+      margin-bottom: 18px;
+    }
+    .option-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    label {
+      font-weight: 700;
+      color: #4a4173;
+    }
+    input[type="number"] {
+      width: 100px;
+      padding: 12px 14px;
+      border: 1px solid #e1dbf4;
+      border-radius: 14px;
+      font-size: 1rem;
+      background: #f8f6ff;
+      color: #3c345f;
+    }
+    button {
+      border: none;
+      border-radius: 16px;
+      padding: 14px 22px;
+      background: linear-gradient(135deg, #6f56ff, #573cea);
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    button:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 16px 24px rgba(87, 60, 234, 0.18);
+    }
+    .secondary {
+      background: #eef0ff;
+      color: #4e4c7d;
+    }
+    .results {
+      display: grid;
+      gap: 20px;
+    }
+    .lotto-card {
+      background: #faf8ff;
+      border-radius: 18px;
+      border: 1px solid #ece6ff;
+      padding: 22px 24px;
+    }
+    .lotto-card h2 {
+      margin: 0 0 12px;
+      font-size: 1.2rem;
+      color: #382d6e;
+    }
+    .numbers {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 16px 0;
+    }
+    .ball {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #fff;
+      border: 1px solid #d7d0ff;
+      color: #3a3164;
+      font-weight: 800;
+      font-size: 1rem;
+      box-shadow: 0 8px 18px rgba(60, 49, 126, 0.08);
+    }
+    .note {
+      color: #5f5d7e;
+      font-size: 0.95rem;
+      line-height: 1.7;
+      margin-top: 12px;
+    }
+    @media (max-width: 680px) {
+      .option-row {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .ball {
+        width: 46px;
+        height: 46px;
+        font-size: 0.95rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>대한민국 로또 번호 생성기</h1>
+      <p class="subtitle">간편하게 1~45 사이의 번호 중 6개를 무작위로 생성하고, 원하는 개수만큼 조합을 확인하세요.</p>
+    </header>
+
+    <section class="card">
+      <div class="section-title">설정</div>
+      <div class="option-row">
+        <label for="set-count">생성할 조합 개수</label>
+        <input id="set-count" type="number" min="1" max="10" value="3" />
+        <button id="generate-button">번호 생성</button>
+        <button id="copy-button" class="secondary" disabled>텍스트로 복사</button>
+        <button id="reset-button" class="secondary">초기화</button>
+      </div>
+      <p class="note">* 최대 10개 조합까지 한 번에 생성할 수 있습니다.</p>
+      <p class="note" id="copy-status" style="display:none;">번호가 복사되었습니다.</p>
+    </section>
+
+    <section class="card results" id="results" style="display:none;"></section>
+  </div>
+
+  <script>
+    const setCountInput = document.getElementById('set-count');
+    const generateButton = document.getElementById('generate-button');
+    const copyButton = document.getElementById('copy-button');
+    const resetButton = document.getElementById('reset-button');
+    const resultsSection = document.getElementById('results');
+    const copyStatus = document.getElementById('copy-status');
+
+    let currentResults = [];
+
+    function makeLottoNumbers() {
+      const numbers = Array.from({ length: 45 }, (_, i) => i + 1);
+      for (let i = numbers.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [numbers[i], numbers[j]] = [numbers[j], numbers[i]];
+      }
+      return numbers.slice(0, 6).sort((a, b) => a - b);
+    }
+
+    function buildLottoCard(index, lottoNumbers) {
+      const card = document.createElement('div');
+      card.className = 'lotto-card';
+      card.innerHTML = `
+        <h2>조합 ${index + 1}</h2>
+        <div class="numbers">
+          ${lottoNumbers.map(number => `<span class="ball">${number}</span>`).join('')}
+        </div>
+      `;
+      return card;
+    }
+
+    function formatResultsText(results) {
+      return results
+        .map((numbers, index) => `조합 ${index + 1}: ${numbers.join(', ')}`)
+        .join('\n');
+    }
+
+    async function copyResultsToClipboard() {
+      if (!currentResults.length) {
+        return;
+      }
+      const text = formatResultsText(currentResults);
+      try {
+        await navigator.clipboard.writeText(text);
+        copyStatus.textContent = '번호가 텍스트로 복사되었습니다.';
+        copyStatus.style.display = 'block';
+        setTimeout(() => {
+          copyStatus.style.display = 'none';
+        }, 2000);
+      } catch (error) {
+        copyStatus.textContent = '복사에 실패했습니다. 브라우저 권한을 확인하세요.';
+        copyStatus.style.display = 'block';
+      }
+    }
+
+    function renderResults() {
+      const count = Math.min(Math.max(parseInt(setCountInput.value, 10) || 1, 1), 10);
+      resultsSection.innerHTML = '';
+      currentResults = [];
+
+      for (let i = 0; i < count; i++) {
+        const lottoNumbers = makeLottoNumbers();
+        currentResults.push(lottoNumbers);
+        resultsSection.appendChild(buildLottoCard(i, lottoNumbers));
+      }
+      resultsSection.style.display = 'block';
+      copyButton.disabled = false;
+    }
+
+    generateButton.addEventListener('click', renderResults);
+    copyButton.addEventListener('click', copyResultsToClipboard);
+    resetButton.addEventListener('click', () => {
+      setCountInput.value = '3';
+      resultsSection.innerHTML = '';
+      resultsSection.style.display = 'none';
+      currentResults = [];
+      copyButton.disabled = true;
+      copyStatus.style.display = 'none';
+    });
+  </script>
+</body>
+</html>
